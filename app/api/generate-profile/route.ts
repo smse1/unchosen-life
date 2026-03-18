@@ -1,10 +1,6 @@
 import OpenAI from "openai";
 import { NextResponse } from "next/server";
 
-const client = new OpenAI({
-  apiKey: process.env.OPENAI_API_KEY,
-});
-
 export async function POST(req: Request) {
   try {
     const body = await req.json();
@@ -24,10 +20,14 @@ export async function POST(req: Request) {
 
     if (!process.env.OPENAI_API_KEY) {
       return NextResponse.json(
-        { error: "未检测到 OPENAI_API_KEY，请先检查 .env.local 配置。" },
+        { error: "未检测到 OPENAI_API_KEY，请先在环境变量中配置。" },
         { status: 500 }
       );
     }
+
+    const client = new OpenAI({
+      apiKey: process.env.OPENAI_API_KEY,
+    });
 
     const prompt = `
 你是《未选择的人生》产品中的“用户画像分析引擎”。
